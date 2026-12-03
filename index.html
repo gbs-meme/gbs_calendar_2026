@@ -31,31 +31,19 @@
       font-family: 'Cinzel', serif;
     }
 
-    /* Card Caselle Fluide e Scattanti */
+    /* Card Caselle Pulite ed Eleganti (Senza sportello 3D persistente) */
     .calendar-card {
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.5);
     }
 
     .calendar-card:hover:not(.locked) {
-      transform: translate3d(0, -4px, 0) scale(1.02);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 28px -4px rgba(212, 175, 55, 0.25);
     }
 
     .calendar-card:active:not(.locked) {
-      transform: translate3d(0, 0, 0) scale(0.97);
-    }
-
-    /* Modali veloci e GPU-accelerated */
-    .modal-backdrop {
-      will-change: opacity;
-      transition: opacity 0.14s ease-out;
-    }
-
-    .modal-panel {
-      will-change: transform, opacity;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease-out;
+      transform: scale(0.97);
     }
 
     /* Neve animata in background */
@@ -67,7 +55,6 @@
       height: 100%;
       pointer-events: none;
       z-index: 1;
-      transform: translate3d(0, 0, 0);
     }
 
     /* Brillantini dorati */
@@ -113,7 +100,7 @@
   <div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center">
     
     <!-- Barra Superiore: Toggle Test Mode & Stato Data -->
-    <header class="w-full flex flex-col md:flex-row items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-white/5 border border-amber-500/20 backdrop-blur-sm shadow-2xl">
+    <header class="w-full flex flex-col md:flex-row items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-white/5 border border-amber-500/20 backdrop-blur-md shadow-2xl">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-full bg-red-950/80 border border-amber-400/40 flex items-center justify-center text-amber-400">
           <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -135,8 +122,8 @@
           <i data-lucide="key-round" class="w-4 h-4 text-amber-400"></i>
           <span>Sblocca Tutte (Test Mode):</span>
         </label>
-        <button id="test-mode-toggle" type="button" aria-pressed="false" class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-700 transition-colors duration-150 focus:outline-none">
-          <span id="toggle-circle" class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-150 translate-x-1"></span>
+        <button id="test-mode-toggle" type="button" aria-pressed="false" class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-700 transition-colors focus:outline-none">
+          <span id="toggle-circle" class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1"></span>
         </button>
       </div>
     </header>
@@ -168,9 +155,9 @@
   </div>
 
   <!-- MODALE PASSWORD TEST MODE -->
-  <div id="password-modal-container" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 opacity-0 pointer-events-none">
-    <div id="password-modal-card" class="modal-panel relative w-full max-w-md bg-gradient-to-b from-[#250810] to-[#120306] border-2 border-amber-400/50 rounded-3xl p-6 sm:p-7 shadow-2xl opacity-0 scale-95">
-      <button id="password-modal-close" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-red-950/80 border border-amber-400/50 flex items-center justify-center text-amber-300 hover:bg-amber-400 hover:text-red-950 transition-colors duration-150">
+  <div id="password-modal-container" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+    <div id="password-modal-card" class="relative w-full max-w-md bg-gradient-to-b from-[#250810] to-[#120306] border-2 border-amber-400/50 rounded-3xl p-6 sm:p-7 shadow-2xl transform scale-90 transition-all duration-300">
+      <button id="password-modal-close" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-red-950/80 border border-amber-400/50 flex items-center justify-center text-amber-300 hover:bg-amber-400 hover:text-red-950 transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
@@ -182,10 +169,10 @@
       </div>
 
       <h3 class="font-cinzel text-xl font-bold text-amber-100 mb-2">
-        Attiva Test Mode
+        Ma davvero fai?
       </h3>
       <p class="text-xs sm:text-sm text-rose-100/80 mb-4">
-        Inserisci la password per sbloccare tutte le 24 caselle in anteprima.
+        La prima regola del Fight Club è NO SPOILER. <br>Quindi fatti i cazzi tuoi.
       </p>
 
       <input
@@ -193,7 +180,7 @@
         type="password"
         autocomplete="off"
         placeholder="Inserisci password..."
-        class="w-full px-4 py-3 rounded-xl bg-black/40 border border-amber-500/30 text-amber-100 placeholder-rose-200/40 text-sm focus:outline-none focus:border-amber-400 transition-colors duration-150"
+        class="w-full px-4 py-3 rounded-xl bg-black/40 border border-amber-500/30 text-amber-100 placeholder-rose-200/40 text-sm focus:outline-none focus:border-amber-400 transition-colors"
       />
 
       <p id="test-mode-password-error" class="text-xs text-rose-400 mt-2 hidden">
@@ -201,10 +188,10 @@
       </p>
 
       <div class="mt-5 flex justify-end gap-2.5">
-        <button id="password-modal-cancel" type="button" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-amber-200/80 text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors duration-150">
+        <button id="password-modal-cancel" type="button" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-amber-200/80 text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors">
           Annulla
         </button>
-        <button id="password-modal-submit" type="button" class="px-5 py-2 rounded-xl gold-gradient text-red-950 font-bold text-xs sm:text-sm tracking-wider uppercase shadow-lg hover:brightness-110 active:scale-95 transition-transform duration-150">
+        <button id="password-modal-submit" type="button" class="px-5 py-2 rounded-xl gold-gradient text-red-950 font-bold text-xs sm:text-sm tracking-wider uppercase shadow-lg hover:brightness-110 active:scale-95 transition-all">
           Sblocca
         </button>
       </div>
@@ -212,9 +199,9 @@
   </div>
 
   <!-- MODALE SEGRETO DEL 25 DICEMBRE (TUTTO DORATO) -->
-  <div id="secret-modal-container" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 opacity-0 pointer-events-none">
-    <div id="secret-modal-card" class="modal-panel secret-gold-card relative w-full max-w-lg rounded-3xl p-6 sm:p-8 opacity-0 scale-95">
-      <button id="secret-modal-close" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-300/20 border border-amber-300/70 flex items-center justify-center text-amber-200 hover:bg-amber-300 hover:text-amber-950 transition-colors duration-150">
+  <div id="secret-modal-container" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+    <div id="secret-modal-card" class="secret-gold-card relative w-full max-w-lg rounded-3xl p-6 sm:p-8 transform scale-90 transition-all duration-300">
+      <button id="secret-modal-close" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-amber-300/20 border border-amber-300/70 flex items-center justify-center text-amber-200 hover:bg-amber-300 hover:text-amber-950 transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
@@ -242,7 +229,7 @@
       </p>
 
       <div class="mt-6 flex justify-end">
-        <button id="secret-modal-action-btn" type="button" class="px-6 py-2 rounded-xl gold-gradient text-amber-950 font-extrabold text-sm tracking-wider uppercase shadow-lg hover:brightness-110 active:scale-95 transition-transform duration-150">
+        <button id="secret-modal-action-btn" type="button" class="px-6 py-2 rounded-xl gold-gradient text-amber-950 font-extrabold text-sm tracking-wider uppercase shadow-lg hover:brightness-110 active:scale-95 transition-all">
           Chiudi Regalo
         </button>
       </div>
@@ -250,11 +237,11 @@
   </div>
 
   <!-- MODALE DETTAGLIO SORPRESA -->
-  <div id="modal-container" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 opacity-0 pointer-events-none">
-    <div id="modal-card" class="modal-panel relative w-full max-w-lg bg-gradient-to-b from-[#250810] to-[#120306] border-2 border-amber-400/50 rounded-3xl p-6 sm:p-8 shadow-2xl opacity-0 scale-95">
+  <div id="modal-container" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+    <div id="modal-card" class="relative w-full max-w-lg bg-gradient-to-b from-[#250810] to-[#120306] border-2 border-amber-400/50 rounded-3xl p-6 sm:p-8 shadow-2xl transform scale-90 transition-all duration-300">
       
       <!-- Pulsante Chiusura -->
-      <button id="modal-close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-red-950/80 border border-amber-400/50 flex items-center justify-center text-amber-300 hover:bg-amber-400 hover:text-red-950 transition-colors duration-150">
+      <button id="modal-close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-red-950/80 border border-amber-400/50 flex items-center justify-center text-amber-300 hover:bg-amber-400 hover:text-red-950 transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
@@ -284,7 +271,7 @@
       </p>
 
       <div class="mt-6 flex justify-end">
-        <button id="modal-action-btn" class="px-6 py-2 rounded-xl gold-gradient text-red-950 font-bold text-sm tracking-wider uppercase shadow-lg hover:brightness-110 active:scale-95 transition-transform duration-150">
+        <button id="modal-action-btn" class="px-6 py-2 rounded-xl gold-gradient text-red-950 font-bold text-sm tracking-wider uppercase shadow-lg hover:brightness-110 active:scale-95 transition-all">
           Chiudi Sorpresa
         </button>
       </div>
@@ -468,48 +455,16 @@
     // --- REGALO SEGRETO DEL 25 DICEMBRE ---
     const secretGiftData = {
       title: "Il Regalo Segreto di Natale: Sopravvivenza Dorata",
-      mediaUrl: "image_generation_content/5141646927268476311",
+      mediaUrl: "",
       message: "Congratulazioni, sei arrivato fino al 25 dicembre senza che esplodesse nulla (o quasi). Il tuo regalo extra dorato è la consapevolezza che le ferie sono iniziate davvero: spegni il cervello, ignora i 'solo un'ultima cosa' e goditi il meritato riposo!"
     };
 
-    // --- STATO DELL'APPLICAZIONE (HASH SHA-256) ---
-    const TM_DG = "2e1fc5a31227716a7033b42a9d3f35f1289bf9be6fb20c9fd0d0f3fe5be86cb0";
-    const SP_DG = "f49ea3039234e4cf6c720d9d50e0e4359e0d3d586e1f2d2148db05d6822f4b86";
-    const SECRET_BUFFER_LEN = 18;
+    // --- STATO DELL'APPLICAZIONE ---
+    const TEST_MODE_PASSWORD = "Hulksmash10!";
+    const SECRET_PHRASE = "apri il tuo regalo";
     let typedBuffer = "";
     let testMode = false;
     let openedDoors = new Set();
-
-    async function digestText(value) {
-      const data = new TextEncoder().encode(value);
-      if (window.crypto && window.crypto.subtle) {
-        const buf = await window.crypto.subtle.digest("SHA-256", data);
-        return Array.from(new Uint8Array(buf))
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
-      }
-      // Fallback per contesti non sicuri (es. apertura diretta tramite file://)
-      let h1 = 0x811c9dc5;
-      let h2 = 0x01000193;
-      for (let i = 0; i < data.length; i++) {
-        h1 ^= data[i];
-        h1 = Math.imul(h1, 0x01000193);
-        h2 ^= data[i] + i;
-        h2 = Math.imul(h2, 0x85ebca6b);
-      }
-      return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
-    }
-
-    let cachedSpFallback = null;
-    async function matchesSecretPhrase(buffer) {
-      if (window.crypto && window.crypto.subtle) {
-        return (await digestText(buffer)) === SP_DG;
-      }
-      if (!cachedSpFallback) {
-        cachedSpFallback = await digestText(String.fromCharCode(97,112,114,105,32,105,108,32,116,117,111,32,114,101,103,97,108,111));
-      }
-      return (await digestText(buffer)) === cachedSpFallback;
-    }
 
     try {
       const saved = localStorage.getItem('advent_opened_doors');
@@ -649,15 +604,15 @@
       const cardElem = document.getElementById(`card-day-${day}`);
       if (!cardElem) return;
       cardElem.animate([
-        { transform: 'translate3d(0, 0, 0)' },
-        { transform: 'translate3d(-6px, 0, 0)' },
-        { transform: 'translate3d(6px, 0, 0)' },
-        { transform: 'translate3d(-4px, 0, 0)' },
-        { transform: 'translate3d(4px, 0, 0)' },
-        { transform: 'translate3d(0, 0, 0)' }
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-6px)' },
+        { transform: 'translateX(6px)' },
+        { transform: 'translateX(-4px)' },
+        { transform: 'translateX(4px)' },
+        { transform: 'translateX(0)' }
       ], {
-        duration: 220,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+        duration: 350,
+        easing: 'ease-in-out'
       });
     }
 
@@ -716,7 +671,7 @@
         img.src = item.mediaUrl;
         img.alt = item.title;
         img.setAttribute('referrerpolicy', 'no-referrer');
-        img.className = "w-full h-56 sm:h-64 object-contain rounded-xl transition-transform duration-200 hover:scale-105";
+        img.className = "w-full h-56 sm:h-64 object-contain rounded-xl transition-transform duration-500 hover:scale-105";
         img.onerror = () => {
           img.src = 'https://images.unsplash.com/photo-1543258103-a62bdc069871?auto=format&fit=crop&w=800&q=80';
         };
@@ -724,8 +679,8 @@
       }
 
       modalContainer.classList.remove('opacity-0', 'pointer-events-none');
-      modalCard.classList.remove('opacity-0', 'scale-95');
-      modalCard.classList.add('opacity-100', 'scale-100');
+      modalCard.classList.remove('scale-90');
+      modalCard.classList.add('scale-100');
     }
 
     function closeModal() {
@@ -737,12 +692,12 @@
       }
 
       modalContainer.classList.add('opacity-0', 'pointer-events-none');
-      modalCard.classList.remove('opacity-100', 'scale-100');
-      modalCard.classList.add('opacity-0', 'scale-95');
+      modalCard.classList.add('scale-90');
+      modalCard.classList.remove('scale-100');
       
       setTimeout(() => {
         modalMediaWrapper.innerHTML = '';
-      }, 150);
+      }, 300);
 
       renderCalendar();
     }
@@ -769,14 +724,14 @@
       secretModalImg.alt = secretGiftData.title;
 
       secretModalContainer.classList.remove('opacity-0', 'pointer-events-none');
-      secretModalCard.classList.remove('opacity-0', 'scale-95');
-      secretModalCard.classList.add('opacity-100', 'scale-100');
+      secretModalCard.classList.remove('scale-90');
+      secretModalCard.classList.add('scale-100');
     }
 
     function closeSecretModal() {
       secretModalContainer.classList.add('opacity-0', 'pointer-events-none');
-      secretModalCard.classList.remove('opacity-100', 'scale-100');
-      secretModalCard.classList.add('opacity-0', 'scale-95');
+      secretModalCard.classList.add('scale-90');
+      secretModalCard.classList.remove('scale-100');
     }
 
     secretModalClose.addEventListener('click', closeSecretModal);
@@ -792,7 +747,7 @@
 
       const toast = document.createElement('div');
       toast.id = 'advent-toast';
-      toast.className = "fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-red-950/95 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-medium shadow-2xl flex items-center gap-3 transition-all duration-150 opacity-0 translate-y-2";
+      toast.className = "fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-red-950/95 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md flex items-center gap-3 transition-all duration-300 opacity-0 translate-y-3";
       toast.innerHTML = `
         <i data-lucide="lock" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
         <span>${message}</span>
@@ -801,13 +756,13 @@
       if (window.lucide) lucide.createIcons();
 
       requestAnimationFrame(() => {
-        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-0', 'translate-y-3');
       });
 
       setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 160);
-      }, 2800);
+        toast.classList.add('opacity-0', 'translate-y-3');
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
     }
 
     // --- TOGGLE TEST / ANTEPRIMA MODE CON PASSWORD ---
@@ -840,22 +795,21 @@
       passwordInput.value = '';
       passwordError.classList.add('hidden');
       passwordModalContainer.classList.remove('opacity-0', 'pointer-events-none');
-      passwordModalCard.classList.remove('opacity-0', 'scale-95');
-      passwordModalCard.classList.add('opacity-100', 'scale-100');
-      setTimeout(() => passwordInput.focus(), 60);
+      passwordModalCard.classList.remove('scale-90');
+      passwordModalCard.classList.add('scale-100');
+      setTimeout(() => passwordInput.focus(), 100);
     }
 
     function closePasswordModal() {
       passwordModalContainer.classList.add('opacity-0', 'pointer-events-none');
-      passwordModalCard.classList.remove('opacity-100', 'scale-100');
-      passwordModalCard.classList.add('opacity-0', 'scale-95');
+      passwordModalCard.classList.add('scale-90');
+      passwordModalCard.classList.remove('scale-100');
       passwordInput.value = '';
       passwordError.classList.add('hidden');
     }
 
-    async function verifyTestModePassword() {
-      const attemptDigest = await digestText(passwordInput.value);
-      if (attemptDigest === TM_DG) {
+    function verifyTestModePassword() {
+      if (passwordInput.value === TEST_MODE_PASSWORD) {
         testMode = true;
         syncToggleUI();
         closePasswordModal();
@@ -894,7 +848,7 @@
     });
 
     // --- TASTO ESC PER CHIUDERE MODALI & FRASE SEGRETA ---
-    document.addEventListener('keydown', async (e) => {
+    document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (isModalOpen(secretModalContainer)) {
           closeSecretModal();
@@ -917,8 +871,8 @@
       }
 
       if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        typedBuffer = (typedBuffer + e.key.toLowerCase()).slice(-SECRET_BUFFER_LEN);
-        if (await matchesSecretPhrase(typedBuffer)) {
+        typedBuffer = (typedBuffer + e.key.toLowerCase()).slice(-SECRET_PHRASE.length);
+        if (typedBuffer === SECRET_PHRASE) {
           typedBuffer = "";
           if (isModalOpen(modalContainer)) closeModal();
           if (isModalOpen(passwordModalContainer)) closePasswordModal();
@@ -927,66 +881,64 @@
       }
     });
 
-    // --- ANIMAZIONE NEVE SU CANVAS OTTIMIZZATA ---
+    // --- ANIMAZIONE NEVE SU CANVAS ---
     const canvas = document.getElementById('snow-canvas');
-    const ctx = canvas.getContext('2d', { alpha: true });
+    const ctx = canvas.getContext('2d');
     let flakes = [];
-    const PI2 = Math.PI * 2;
 
     function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
 
-    window.addEventListener('resize', resizeCanvas, { passive: true });
+    window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
     class Snowflake {
       constructor() {
-        this.reset(true);
+        this.reset();
       }
-      reset(initial = false) {
-        this.x = Math.random() * window.innerWidth;
-        this.y = initial ? Math.random() * window.innerHeight : -10;
-        this.size = Math.random() * 2.2 + 0.8;
-        this.speed = Math.random() * 1.1 + 0.55;
-        this.velX = (Math.random() - 0.5) * 0.6;
-        this.color = `rgba(255, 255, 255, ${(Math.random() * 0.55 + 0.25).toFixed(2)})`;
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * -canvas.height;
+        this.size = Math.random() * 2.5 + 0.8;
+        this.speed = Math.random() * 0.8 + 0.4;
+        this.velX = (Math.random() - 0.5) * 0.5;
+        this.opacity = Math.random() * 0.6 + 0.2;
       }
       update() {
         this.y += this.speed;
         this.x += this.velX;
 
-        if (this.y > window.innerHeight + 10) {
-          this.reset(false);
+        if (this.y > canvas.height) {
+          this.reset();
+          this.y = 0;
         }
-        if (this.x > window.innerWidth + 10) {
-          this.x = -10;
-        } else if (this.x < -10) {
-          this.x = window.innerWidth + 10;
+        if (this.x > canvas.width || this.x < 0) {
+          this.x = Math.random() * canvas.width;
         }
       }
       draw() {
-        ctx.fillStyle = this.color;
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, PI2);
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
-    const flakeCount = window.innerWidth < 768 ? 32 : 65;
+    const flakeCount = window.innerWidth < 768 ? 45 : 90;
     for (let i = 0; i < flakeCount; i++) {
-      flakes.push(new Snowflake());
+      const f = new Snowflake();
+      f.y = Math.random() * canvas.height;
+      flakes.push(f);
     }
 
     function animateSnow() {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      for (let i = 0; i < flakes.length; i++) {
-        flakes[i].update();
-        flakes[i].draw();
-      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      flakes.forEach(flake => {
+        flake.update();
+        flake.draw();
+      });
       requestAnimationFrame(animateSnow);
     }
 
