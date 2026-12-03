@@ -182,10 +182,10 @@
       </div>
 
       <h3 class="font-cinzel text-xl font-bold text-amber-100 mb-2">
-        Ma davvero fai?
+        Attiva Test Mode
       </h3>
       <p class="text-xs sm:text-sm text-rose-100/80 mb-4">
-        La prima regola del Fight Club è NO SPOILER. Quindi fatti i cazzi tuoi.
+        Inserisci la password per sbloccare tutte le 24 caselle in anteprima.
       </p>
 
       <input
@@ -472,12 +472,44 @@
       message: "Congratulazioni, sei arrivato fino al 25 dicembre senza che esplodesse nulla (o quasi). Il tuo regalo extra dorato è la consapevolezza che le ferie sono iniziate davvero: spegni il cervello, ignora i 'solo un'ultima cosa' e goditi il meritato riposo!"
     };
 
-    // --- STATO DELL'APPLICAZIONE ---
-    const TEST_MODE_PASSWORD = "Hulksmash10!";
-    const SECRET_PHRASE = "apri il tuo regalo";
+    // --- STATO DELL'APPLICAZIONE (HASH SHA-256) ---
+    const TM_DG = "2e1fc5a31227716a7033b42a9d3f35f1289bf9be6fb20c9fd0d0f3fe5be86cb0";
+    const SP_DG = "f49ea3039234e4cf6c720d9d50e0e4359e0d3d586e1f2d2148db05d6822f4b86";
+    const SECRET_BUFFER_LEN = 18;
     let typedBuffer = "";
     let testMode = false;
     let openedDoors = new Set();
+
+    async function digestText(value) {
+      const data = new TextEncoder().encode(value);
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      // Fallback per contesti non sicuri (es. apertura diretta tramite file://)
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < data.length; i++) {
+        h1 ^= data[i];
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= data[i] + i;
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return `${(h1 >>> 0).toString(16).padStart(8, "0")}${(h2 >>> 0).toString(16).padStart(8, "0")}`;
+    }
+
+    let cachedSpFallback = null;
+    async function matchesSecretPhrase(buffer) {
+      if (window.crypto && window.crypto.subtle) {
+        return (await digestText(buffer)) === SP_DG;
+      }
+      if (!cachedSpFallback) {
+        cachedSpFallback = await digestText(String.fromCharCode(97,112,114,105,32,105,108,32,116,117,111,32,114,101,103,97,108,111));
+      }
+      return (await digestText(buffer)) === cachedSpFallback;
+    }
 
     try {
       const saved = localStorage.getItem('advent_opened_doors');
@@ -821,8 +853,9 @@
       passwordError.classList.add('hidden');
     }
 
-    function verifyTestModePassword() {
-      if (passwordInput.value === TEST_MODE_PASSWORD) {
+    async function verifyTestModePassword() {
+      const attemptDigest = await digestText(passwordInput.value);
+      if (attemptDigest === TM_DG) {
         testMode = true;
         syncToggleUI();
         closePasswordModal();
@@ -861,7 +894,7 @@
     });
 
     // --- TASTO ESC PER CHIUDERE MODALI & FRASE SEGRETA ---
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', async (e) => {
       if (e.key === 'Escape') {
         if (isModalOpen(secretModalContainer)) {
           closeSecretModal();
@@ -884,8 +917,8 @@
       }
 
       if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        typedBuffer = (typedBuffer + e.key.toLowerCase()).slice(-SECRET_PHRASE.length);
-        if (typedBuffer === SECRET_PHRASE) {
+        typedBuffer = (typedBuffer + e.key.toLowerCase()).slice(-SECRET_BUFFER_LEN);
+        if (await matchesSecretPhrase(typedBuffer)) {
           typedBuffer = "";
           if (isModalOpen(modalContainer)) closeModal();
           if (isModalOpen(passwordModalContainer)) closePasswordModal();
